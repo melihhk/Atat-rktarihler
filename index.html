@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>1890–1939 Atatürk Kronoloji Testi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #1d283a 0, #020617 40%, #000 100%);
+      color: #e5e7eb;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.35), transparent 55%),
+        radial-gradient(circle at bottom, rgba(59, 130, 246, 0.18), transparent 55%),
+        linear-gradient(145deg, #020617, #020617 40%, #020617 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.9),
+        0 0 80px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.45), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(56, 189, 248, 0.25), transparent 60%);
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: calc(100vh - 80px);
+      max-height: 650px;
+    }
+
+    @media (min-height: 700px) {
+      .card-inner {
+        min-height: 520px;
+      }
+    }
+
+    /* Tarih paneli */
+    .date-panel {
+      border-radius: 18px;
+      padding: 10px 12px 8px;
+      background:
+        radial-gradient(circle at top, rgba(96, 165, 250, 0.5), transparent 50%),
+        linear-gradient(135deg, #020617, #020617);
+      border: 1px solid rgba(96, 165, 250, 0.8);
+      box-shadow:
+        0 0 22px rgba(59, 130, 246, 0.8),
+        0 0 70px rgba(37, 99, 235, 0.9);
+      text-align: center;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .year-label {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+      background: linear-gradient(110deg, #e0f2fe, #60a5fa, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(59, 130, 246, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Yıl için ekstra hareket – soru değişince titresin */
+    .year-label.year-pop {
+      animation: yearShake 0.55s ease-out;
+    }
+
+    .event-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      opacity: 0.95;
+    }
+
+    .tagline {
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: #bfdbfe;
+      opacity: 0.85;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow:
+          0 0 18px rgba(59, 130, 246, 0.7),
+          0 0 60px rgba(37, 99, 235, 0.9);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow:
+          0 0 26px rgba(96, 165, 250, 1),
+          0 0 90px rgba(59, 130, 246, 1);
+      }
+    }
+
+    @keyframes yearShake {
+      0%   { transform: translateX(0) scale(1); }
+      15%  { transform: translateX(-3px) scale(1.06); }
+      30%  { transform: translateX(3px)  scale(1.08); }
+      45%  { transform: translateX(-2px) scale(1.04); }
+      60%  { transform: translateX(2px)  scale(1.02); }
+      80%  { transform: translateX(-1px) scale(1.01); }
+      100% { transform: translateX(0)    scale(1); }
+    }
+
+    /* Soru alanı – büyütülmüş ve dikkat çekici */
+    .question-area {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-area::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #60a5fa, #22c55e);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.9);
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      font-weight: 650;
+    }
+
+    .question-text span {
+      color: #bfdbfe;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 9px 14px;
+      background:
+        radial-gradient(circle at top left, rgba(15, 23, 42, 1), #020617);
+      color: #e5e7eb;
+      font-size: 0.86rem;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition:
+        background 0.14s ease,
+        border-color 0.14s ease,
+        transform 0.05s ease,
+        box-shadow 0.14s ease,
+        opacity 0.14s ease;
+    }
+
+    .option-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(96, 165, 250, 0.9);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.95);
+    }
+
+    .option-btn:hover::before {
+      opacity: 1;
+    }
+
+    .option-btn:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    .option-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #9ca3af;
+      flex: 0 0 auto;
+    }
+
+    .option-text {
+      font-size: 0.84rem;
+      flex: 1;
+    }
+
+    .option-btn.correct {
+      border-color: rgba(34, 197, 94, 0.95);
+      background:
+        radial-gradient(circle at top, rgba(34, 197, 94, 0.35), #022c22);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.8);
+    }
+
+    .option-btn.wrong {
+      border-color: rgba(248, 113, 113, 0.95);
+      background:
+        radial-gradient(circle at top, rgba(248, 113, 113, 0.35), #450a0a);
+      box-shadow: 0 0 22px rgba(248, 113, 113, 0.8);
+      animation: shake 0.22s linear;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-2px); }
+      100% { transform: translateX(0); }
+    }
+
+    .bottom-row {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: #9ca3af;
+    }
+
+    #feedback {
+      min-height: 18px;
+    }
+
+    #feedback span.good {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    #feedback span.bad {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .score-text {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tiny-note {
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="page">
+      <header>
+        <h1>1890–1939 Kronoloji Çalışma</h1>
+        <p>Tarih + olayı gör, sağındaki açıklamayı 2 şıktan doğru seç.</p>
+      </header>
+
+      <div class="card">
+        <div class="card-inner">
+          <!-- Tarih & olay -->
+          <div class="date-panel">
+            <p id="yearLabel" class="year-label">1921</p>
+            <p id="eventName" class="event-name">Kars Antlaşması</p>
+            <p class="tagline">Tarihi biliyorsun, sağındaki cümleyi yakala ✨</p>
+          </div>
+
+          <!-- Soru ve şıklar -->
+          <div class="question-area">
+            <div id="questionText" class="question-text">
+              <span>1921</span> yılındaki <span>Kars Antlaşması</span> ile ne oldu?
+            </div>
+            <div class="hint">
+              Aşağıdaki iki cümleden yalnızca <strong>biri</strong> bu olaya aittir.
+            </div>
+
+            <div class="options">
+              <button class="option-btn" data-index="0">
+                <span class="option-label">A)</span>
+                <span class="option-text">...</span>
+              </button>
+              <button class="option-btn" data-index="1">
+                <span class="option-label">B)</span>
+                <span class="option-text">...</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Alt kısım -->
+          <div class="bottom-row">
+            <div class="status-row">
+              <div id="feedback"></div>
+              <div class="progress">
+                Soru: <span id="progressText">1</span>
+              </div>
+            </div>
+
+            <div class="status-row">
+              <div class="pill">
+                <span class="dot"></span>
+                <span id="scoreText" class="score-text">Doğru: 0 | Yanlış: 0</span>
+              </div>
+            </div>
+
+            <div class="tiny-note">
+              Her 3 soruda bir, daha önce yaptığın bir yanlış soru tekrar gelir 🔁 – cevapladıktan <strong>1,5 sn</strong> sonra yeni soru otomatik gelir.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Olay listesi – senin gönderdiğin kronolojiden
+    const events = [
+      // 1890–1918
+      { year: "1897", name: "Osmanlı–Yunan Savaşı", desc: "Dömeke yenilgisi yaşandı, Teselya’da toprak kaybı oldu." },
+      { year: "1905", name: "Atatürk’ün Şam’a atanması", desc: "Harp Akademisi’nden mezun oldu, 5. Ordu’ya atandı ve Şam’a geçti." },
+      { year: "1907", name: "Manastır / Selanik görevi", desc: "3. Ordu Karargâhı’nda göreve başladı, İttihat ve Terakki çevresiyle ilişkisi güçlendi." },
+      { year: "1908", name: "II. Meşrutiyet’in ilanı", desc: "Meclis yeniden açıldı, Kanun-i Esasi tekrar yürürlüğe girdi." },
+      { year: "1909", name: "31 Mart Olayı", desc: "İsyan bastırıldı, II. Abdülhamid tahttan indirildi." },
+      { year: "1910", name: "Picardie Manevraları", desc: "Atatürk Fransa’daki büyük askerî tatbikatları yerinde gözlemledi." },
+      { year: "1911–1912", name: "Trablusgarp Savaşı", desc: "İtalya Osmanlı’ya saldırdı, Atatürk Derne–Tobruk’ta direnişi örgütledi." },
+      { year: "1912–1913", name: "Balkan Savaşları", desc: "Büyük toprak kayıpları yaşandı, Edirne güçlükle geri alındı." },
+      { year: "1914–1918", name: "I. Dünya Savaşı", desc: "Osmanlı birçok cephede yıprandı, savaş sonunda imparatorluk çöktü." },
+      { year: "1915", name: "Çanakkale Savaşları", desc: "Atatürk Anafartalar’da düşman çıkarma harekâtını durdurdu, İstanbul kurtuldu." },
+      { year: "1916", name: "Doğu Cephesi görevleri", desc: "Atatürk, Muş ve Bitlis’in Rus işgalinden geri alınmasında görev yaptı." },
+      { year: "1917", name: "7. Ordu Komutanlığı", desc: "Atatürk, Suriye cephesinde Yıldırım Orduları içinde 7. Ordu komutanı oldu." },
+      { year: "1918", name: "Mondros Ateşkesi", desc: "Osmanlı orduları dağıtıldı, ülke işgallere tamamen açık hâle getirildi." },
+
+      // 1919–1923
+      { year: "1919", name: "19 Mayıs – Samsun’a çıkış", desc: "Atatürk 9. Ordu Müfettişi olarak Samsun’a çıktı, Milli Mücadele’yi fiilen başlattı." },
+      { year: "1919", name: "Amasya Genelgesi", desc: "“Milletin istiklalini yine milletin azim ve kararı kurtaracaktır.” ilkesi ilan edildi." },
+      { year: "1919", name: "Erzurum Kongresi", desc: "Milli sınırlar içindeki vatanın bir bütün olduğu ve bölünemeyeceği kararı alındı." },
+      { year: "1919", name: "Sivas Kongresi", desc: "Ulusal cemiyetler birleştirildi, Temsil Heyeti tek yetkili organ hâline geldi." },
+      { year: "1920", name: "TBMM’nin açılması", desc: "Ankara’da yeni meclis açıldı, egemenliğin millete ait olduğu ilan edildi." },
+      { year: "1920", name: "Sevr Antlaşması", desc: "Osmanlı’yı parçalayan, Anadolu’yu işgalcilere bölen ağır barış şartları kabul ettirilmek istendi." },
+      { year: "1921", name: "I. İnönü Zaferi", desc: "Düzenli ordu ilk kez Yunan ilerleyişini durdurdu." },
+      { year: "1921", name: "II. İnönü Zaferi", desc: "Yunan taarruzu yeniden kırıldı, TBMM’nin otoritesi ve saygınlığı arttı." },
+      { year: "1921", name: "Moskova Antlaşması", desc: "TBMM ile Sovyet Rusya arasında dostluk kuruldu, doğu sınırı ve Misak-ı Milli tanındı." },
+      { year: "1921", name: "Sakarya Meydan Muharebesi", desc: "“Hattı müdafaa yoktur, sathı müdafaa vardır.” anlayışıyla Yunan ilerleyişi durduruldu." },
+      { year: "1921", name: "Ankara Antlaşması (Fransa)", desc: "Fransa ile anlaşma yapıldı, Güney Cephesi kapandı, Fransız işgali sona erdi." },
+      { year: "1921", name: "Kars Antlaşması", desc: "Kars, Ardahan ve Artvin Türkiye’ye bırakıldı, doğu sınırı kesinleşti." },
+      { year: "1922", name: "Büyük Taarruz / Başkomutanlık Meydan Muharebesi", desc: "Yunan ordusu imha edildi, 9 Eylül’de İzmir kurtarıldı." },
+      { year: "1922", name: "Mudanya Ateşkesi", desc: "Doğu Trakya savaşsız şekilde alındı, Lozan Konferansı’nın yolu açıldı." },
+      { year: "1922", name: "Saltanatın kaldırılması", desc: "Osmanlı Devleti hukuken sona erdi, yalnızca hilafet kurumu bırakıldı." },
+      { year: "1923", name: "Lozan Antlaşması", desc: "Sevr Antlaşması hükümsüz kaldı, Türkiye’nin bağımsızlığı ve sınırları uluslararası alanda tanındı." },
+      { year: "1923", name: "Cumhuriyetin ilanı", desc: "Yönetim biçimi cumhuriyet olarak benimsendi, Atatürk ilk cumhurbaşkanı seçildi." },
+
+      // 1924–1930
+      { year: "1924", name: "Halifeliğin kaldırılması", desc: "Dinî-siyasal otorite ayrıldı, laik devlet yapısı güçlendirildi." },
+      { year: "1924", name: "Tevhid-i Tedrisat Kanunu", desc: "Eğitim birleştirildi, medreseler kapatıldı ve laik, milli eğitim sistemi kuruldu." },
+      { year: "1925", name: "Şeyh Sait İsyanı", desc: "Laikleşme ve merkezi otoriteye karşı çıkan isyan bastırıldı." },
+      { year: "1925", name: "Şapka Kanunu", desc: "Kılık kıyafet inkılabıyla çağdaş, Batılı görünüme geçildi." },
+      { year: "1926", name: "Medeni Kanun’un kabulü", desc: "Aile ve miras hukukunda laik ve eşitlikçi bir düzen kuruldu." },
+      { year: "1926", name: "Ankara (Musul) Antlaşması", desc: "Musul Irak’a bırakıldı, Türkiye sınırlı bir petrol payı elde etti." },
+      { year: "1927", name: "Nutuk’un okunması", desc: "Atatürk, Milli Mücadele’yi ve inkılapları TBMM’de uzun bir söylevle ayrıntılı anlattı." },
+      { year: "1928", name: "Harf İnkılabı", desc: "Arap alfabesi bırakıldı, Latin esaslı yeni Türk alfabesi kabul edildi." },
+      { year: "1930", name: "Belediye Kanunu ile kadınlara hak", desc: "Kadınlara belediye seçimlerinde seçme ve seçilme hakkı tanındı." },
+      { year: "1930", name: "Serbest Cumhuriyet Fırkası", desc: "Çok partili hayata geçiş denemesi yapıldı ancak parti kısa sürede kapatıldı." },
+
+      // 1931–1939
+      { year: "1931", name: "Türk Tarih Kurumu’nun kurulması", desc: "Milli tarih tezini araştırmak için resmi bir kurum oluşturuldu." },
+      { year: "1932", name: "Türk Dil Kurumu’nun kurulması", desc: "Dilde sadeleşme ve milli dil çalışmaları başlatıldı." },
+      { year: "1933", name: "Üniversite reformu", desc: "İstanbul Üniversitesi kuruldu, modern bilimsel üniversite sistemi yerleşti." },
+      { year: "1933", name: "Köy Kanunu değişikliği", desc: "Kadınlara köylerde muhtar ve ihtiyar heyetine seçilme hakkı verildi." },
+      { year: "1934", name: "Soyadı Kanunu", desc: "Herkese soyadı alma zorunluluğu getirildi, Mustafa Kemal’e Atatürk soyadı verildi." },
+      { year: "1934", name: "Kadınlara milletvekili hakkı", desc: "Kadınlara milletvekili seçme ve seçilme hakkı tanındı, tam siyasal haklara kavuşuldu." },
+      { year: "1934", name: "Balkan Antantı", desc: "Türkiye, Yunanistan, Romanya ve Yugoslavya ile bölgesel sınır güvenliği anlaşması yaptı." },
+      { year: "1936", name: "Montrö Boğazlar Sözleşmesi", desc: "Boğazlarda Türk askerî egemenliği ve denetimi yeniden sağlandı, denetim Türkiye’ye geçti." },
+      { year: "1937", name: "Laikliğin Anayasaya girişi", desc: "Laiklik, devletin temel niteliklerinden biri olarak Anayasa’ya yazıldı." },
+      { year: "1937", name: "Sadabat Paktı", desc: "Türkiye, İran, Irak ve Afganistan arasında saldırmazlık ve dostluk paktı imzalandı." },
+      { year: "1938", name: "Atatürk’ün vefatı", desc: "Atatürk 10 Kasım’da vefat etti, ardından İsmet İnönü cumhurbaşkanı seçildi." },
+      { year: "1939", name: "Hatay’ın anavatana katılması", desc: "Hatay Devleti kararıyla Türkiye’ye katıldı, güney sınırı tamamlandı." }
+    ];
+
+    const yearLabel = document.getElementById("yearLabel");
+    const eventName = document.getElementById("eventName");
+    const questionText = document.getElementById("questionText");
+    const optionButtons = document.querySelectorAll(".option-btn");
+    const feedbackEl = document.getElementById("feedback");
+    const scoreText = document.getElementById("scoreText");
+    const progressText = document.getElementById("progressText");
+
+    let currentEventIndex = 0;
+    let correctOptionIndex = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let questionNumber = 0;    // gösterilen soru sayısı
+    let advanceTimeout = null; // otomatik geçiş zamanlayıcısı
+
+    // Daha önce yanlış yapılan soruların havuzu (event index)
+    const wrongPool = [];
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // Farklı bir olayı seçmek için random index
+    function pickRandomEventIndex(excludeIndex = null) {
+      if (events.length <= 1) return 0;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * events.length);
+      } while (idx === excludeIndex);
+      return idx;
+    }
+
+    function updateScore() {
+      scoreText.textContent = `Doğru: ${totalCorrect} | Yanlış: ${totalWrong}`;
+    }
+
+    function showQuestion() {
+      // Eski zamanlayıcı varsa iptal et
+      if (advanceTimeout) {
+        clearTimeout(advanceTimeout);
+        advanceTimeout = null;
+      }
+
+      // Kaçıncı sorudayız?
+      questionNumber++;
+      progressText.textContent = String(questionNumber);
+
+      // Her 3. soruda bir, yanlış havuzdan soru seç (varsa)
+      const useWrongPool =
+        questionNumber % 3 === 0 &&
+        wrongPool.length > 0;
+
+      if (useWrongPool) {
+        const poolIdx = Math.floor(Math.random() * wrongPool.length);
+        currentEventIndex = wrongPool[poolIdx];
+      } else {
+        currentEventIndex = pickRandomEventIndex(null);
+      }
+
+      const ev = events[currentEventIndex];
+
+      // Tarih ve olay adını doldur
+      yearLabel.textContent = ev.year;
+
+      // Yıl yazısını her yeni soruda titret
+      yearLabel.classList.remove("year-pop");
+      void yearLabel.offsetWidth; // animasyonu resetlemek için küçük hile
+      yearLabel.classList.add("year-pop");
+
+      eventName.textContent = ev.name;
+      questionText.innerHTML =
+        `<span>${ev.year}</span> yılındaki <span>${ev.name}</span> ile ne oldu?`;
+
+      // Doğru ve yanlış açıklamaları hazırla
+      const correctDesc = ev.desc;
+      const wrongIndex = pickRandomEventIndex(currentEventIndex);
+      const wrongDesc = events[wrongIndex].desc;
+
+      const texts = [correctDesc, wrongDesc];
+      shuffle(texts);
+      correctOptionIndex = texts.indexOf(correctDesc);
+
+      // Şıkları butonlara yaz
+      optionButtons.forEach((btn, i) => {
+        btn.disabled = false;
+        btn.classList.remove("correct", "wrong");
+        btn.querySelector(".option-text").textContent = texts[i];
+      });
+
+      feedbackEl.innerHTML = "";
+    }
+
+    function handleOptionClick(e) {
+      const btn = e.currentTarget;
+      const index = Number(btn.dataset.index);
+
+      // Tek cevap hakkı
+      optionButtons.forEach(b => b.disabled = true);
+
+      const isCorrect = index === correctOptionIndex;
+
+      if (isCorrect) {
+        btn.classList.add("correct");
+        feedbackEl.innerHTML = `<span class="good">Doğru!</span> Bilgi yerine oturdu 🧠`;
+        totalCorrect++;
+
+        // Daha önce yanlış havuzuna eklenmişse, artık bildiğin için çıkar
+        const wIdx = wrongPool.indexOf(currentEventIndex);
+        if (wIdx !== -1) {
+          wrongPool.splice(wIdx, 1);
+        }
+      } else {
+        btn.classList.add("wrong");
+        const correctBtn = optionButtons[correctOptionIndex];
+        correctBtn.classList.add("correct");
+        feedbackEl.innerHTML = `<span class="bad">Yanlış.</span> Bu soruyu tekrar göreceksin 🔁`;
+        totalWrong++;
+
+        if (!wrongPool.includes(currentEventIndex)) {
+          wrongPool.push(currentEventIndex);
+        }
+      }
+
+      updateScore();
+
+      // 1,5 saniye sonra otomatik yeni soru
+      advanceTimeout = setTimeout(() => {
+        showQuestion();
+      }, 1500);
+    }
+
+    optionButtons.forEach(btn => {
+      btn.addEventListener("click", handleOptionClick);
+    });
+
+    // Başlangıç
+    updateScore();
+    showQuestion();
+  </script>
+</body>
+</html>
